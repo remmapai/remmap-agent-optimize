@@ -1,0 +1,34 @@
+name: "RemMap Agent Optimize"
+description: "Audit AI agents offline for MCP token bloat, prompt efficiency, cache/model-tier cost, and runtime loop guardrails."
+author: "RemMap"
+branding:
+  icon: "zap"
+  color: "green"
+inputs:
+  path:
+    description: "File or directory path to audit"
+    required: false
+    default: "."
+  format:
+    description: "Console output format: text, json, markdown, sarif"
+    required: false
+    default: "text"
+  fail-on:
+    description: "Minimum severity to fail CI: high, medium, low, never"
+    required: false
+    default: "high"
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 report for GitHub Code Scanning"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run remmap-agent-optimize
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: bash "${GITHUB_ACTION_PATH}/scripts/action-run.sh"
