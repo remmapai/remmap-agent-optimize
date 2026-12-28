@@ -1,3 +1,15 @@
+> **Archived — Consolidated into Flagship [remmapai/remmap](https://github.com/remmapai/remmap) (`v0.12.0+`)**
+>
+> Full rule parity (OPT-MCP/PROMPT/COST/HEALTH/A2A (26 rules)) now ships directly inside flagship **RemMap** under the modular `finops` module via `remmap optimize` (plus unified `remmap scan` and MCP server tools).
+>
+> Install flagship RemMap instead:
+> ```bash
+> pip install remmap
+> remmap optimize .
+> ```
+
+---
+
 # remmap-agent-optimize
 
 Zero-dependency, offline **AI Agent Optimization & Health** auditor for production agent engineers.
